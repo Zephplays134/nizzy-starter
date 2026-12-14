@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server'
 import { OLLAMA_HOST, OLLAMA_MODEL, SYSTEM_PROMPT } from '@/lib/ollama'
 
 // Poke Coder's backend: a thin pass-through to the local Ollama server.
-// No API key, no cloud, no usage limits: everything runs on localhost.
+// No API key, no cloud, no usage limits: everything runs on localhost,
+// and the full conversation history is sent every time (no message cap).
 type ChatMessage = { role: 'user' | 'assistant'; content: string }
 
 export async function POST(req: Request) {
@@ -21,7 +22,6 @@ export async function POST(req: Request) {
         typeof m.content === 'string' &&
         m.content.trim().length > 0
     )
-    .slice(-20) // keep recent context, and context bounded
 
   if (!history.length || history[history.length - 1].role !== 'user') {
     return NextResponse.json({ error: 'Send a message first' }, { status: 400 })

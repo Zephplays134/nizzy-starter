@@ -6,7 +6,7 @@ Roblox Tableboard Studios' fork of [NizarAbiZaher's nizzy-starter](https://githu
 
 - **Fully free:** every feature runs with $0 and no subscription anywhere. Stripe payments are optional: without a STRIPE_API_KEY checkout answers that payments are disabled instead of crashing.
 - **Keyless:** the only keys the app truly needs are a database URL and an auth secret. Without a Resend key, new accounts are verified on the spot (no email needed) and password-reset links print to the server console. Without OAuth client IDs, email + password sign-in still works.
-- **Unlimited:** the fork adds zero usage limits. Whole-tree searches for rate-limit, quota, credit, trial and cap code confirm nothing was added and nothing restricts you here. This is a template you self-host, so there is no hosted service capping anyone.
+- **Unlimited:** the fork adds zero usage limits. Whole-tree searches for rate-limit, quota, credit, trial and cap code confirm nothing was added and nothing restricts you here, and Poke Coder sends your full conversation history every time (no message cap; your model's own context window in Ollama is the only bound). This is a template you self-host, so there is no hosted service capping anyone.
 - **Upstream guide:** kept as `NIZZY-README.md`, with the full walkthrough (Google/GitHub OAuth setup, Resend, Stripe, database).
 
 ## What changed (the keyless addon)

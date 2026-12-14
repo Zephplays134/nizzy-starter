@@ -1,3 +1,5 @@
+- Limits removed (2026-12-14): the only cap the fork carried, Poke Coder's 20-message history cap in app/api/chat/route.ts, is gone; the full conversation history is now sent to Ollama every time. Whole-tree searches again confirm no other limit code (the remaining slice() matches are chart tick labels and token generation, not limits); the model's own context window in Ollama is the only bound left, which no code here sets.
+
 - Addon: Poke Coder, a local AI coder chatbot (2026-12-14). New /chat page (navbar link "Poke Coder") with chat UI in components/ai-chat.tsx, backend pass-through in app/api/chat/route.ts, and config in lib/ollama.ts: it talks to the Ollama server on the user's own computer (default http://localhost:11434, model default qwen2.5-coder, both overridable via OLLAMA_HOST / OLLAMA_MODEL), so it needs no API key, no cloud account and adds no usage limits; when Ollama is not running the chat answers with the exact start-up commands instead of a raw error. .env.example gained the optional OLLAMA_HOST / OLLAMA_MODEL lines.
 
 # Fork changelog — Zephplays134/nizzy-starter
