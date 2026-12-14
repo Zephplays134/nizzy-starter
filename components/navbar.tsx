@@ -7,6 +7,10 @@ import { Logo } from '@/components/logo'
 
 export const navPages = [
   {
+    title: 'Poke Coder',
+    link: '/chat'
+  },
+  {
     title: 'Dashboard',
     link: '/dashboard'
   },

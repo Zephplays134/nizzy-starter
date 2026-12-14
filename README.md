@@ -1,6 +1,6 @@
 # Nizzy Starter — Zephplays134 fork
 
-Roblox Tableboard Studios' fork of [NizarAbiZaher's nizzy-starter](https://github.com/NizarAbiZaher/nizzy-starter), the free & open source SaaS starter kit (Next.js 14 + Prisma + TailwindCSS).
+Roblox Tableboard Studios' fork of [NizarAbiZaher's nizzy-starter](https://github.com/NizarAbiZaher/nizzy-starter), the free & open source SaaS starter kit (Next.js 14 + Prisma + TailwindCSS). This fork also ships **Poke Coder**, a local AI coder chatbot that runs on your own computer through Ollama.
 
 ## This fork
 
@@ -17,6 +17,8 @@ Roblox Tableboard Studios' fork of [NizarAbiZaher's nizzy-starter](https://githu
 - `lib/stripe.ts`, `app/api/checkout/route.ts`, `app/api/webhook/route.ts` — Stripe is optional. No key: checkout returns a clear "payments are disabled" answer and the webhook answers politely instead of erroring.
 - `components/pricing-card.tsx`, `components/purchase-button.tsx` — surface the real reason on failure instead of a generic error toast.
 - `.env.example` — annotated: which keys are required, which are optional.
+
+- `lib/ollama.ts`, `app/api/chat/route.ts`, `components/ai-chat.tsx`, `app/(root)/(routes)/chat/page.tsx` — **Poke Coder**, the fork's own AI coder chatbot. It runs on your own computer through Ollama: no API key, no cloud, no usage limits, coding help (Roblox Luau included) at `/chat`, linked in the navbar. Defaults to `qwen2.5-coder` at `http://localhost:11434`, both changeable with `OLLAMA_MODEL` / `OLLAMA_HOST`.
 
 ## What still needs your own (free) setup
 
@@ -41,4 +43,10 @@ npm run database
 npm run dev
 ```
 
+## Poke Coder (the local AI coder chatbot)
+
+1. Install [Ollama](https://ollama.com) on your computer.
+2. Pull a coding model: `ollama pull qwen2.5-coder` (or set `OLLAMA_MODEL` to any model you have).
+3. Keep Ollama running (`ollama serve` or the desktop app).
+4. Open `/chat` in the app. Everything runs on your machine: no key, no cloud, no limits.
 See `NIZZY-README.md` for the full upstream setup walkthrough, and `FORK-CHANGELOG.md` for the fork's change log.
