@@ -5,6 +5,13 @@ import { db } from '@/lib/db'
 import { stripe } from '@/lib/stripe'
 
 export async function POST(req: Request) {
+  // Keyless mode: nothing to verify without a Stripe deployment.
+  if (!stripe) {
+    return new NextResponse('Stripe is not configured on this deployment.', {
+      status: 503
+    })
+  }
+
   const body = await req.text()
   const signature = headers().get('Stripe-Signature') as string
 

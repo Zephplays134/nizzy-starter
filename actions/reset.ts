@@ -2,7 +2,7 @@
 import * as z from 'zod'
 import { getUserByEmail } from '@/data/user'
 import { ResetSchema } from '@/schemas'
-import { sendPasswordResetEmail } from '@/lib/mail'
+import { sendPasswordResetEmail, emailConfigured } from '@/lib/mail'
 import { generatePasswordResetToken } from '@/lib/tokens'
 
 export const reset = async (values: z.infer<typeof ResetSchema>) => {
@@ -27,6 +27,10 @@ export const reset = async (values: z.infer<typeof ResetSchema>) => {
     passwordResetToken.email,
     passwordResetToken.token
   )
-  // success message
-  return { success: 'Reset email sent 📫' }
+  // success message (in keyless mode the link is printed to the server console)
+  return {
+    success: emailConfigured
+      ? 'Reset email sent 📫'
+      : 'Keyless mode: no email provider set, the reset link is in the server console'
+  }
 }

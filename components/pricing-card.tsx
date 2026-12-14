@@ -64,8 +64,10 @@ export const PricingCard = () => {
       setIsLoading(true)
       const response = await axios.post('/api/checkout')
       window.location.href = response.data.url
-    } catch (error) {
-      toast.error('An error occured! Please try again.')
+    } catch (error: any) {
+      toast.error(
+        error?.response?.data?.error || 'An error occured! Please try again.'
+      )
     } finally {
       setIsLoading(false)
     }

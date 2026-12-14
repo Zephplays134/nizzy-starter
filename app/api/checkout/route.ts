@@ -5,6 +5,18 @@ import { NextResponse } from 'next/server'
 
 export async function POST(req: Request) {
   try {
+    // Keyless mode: no Stripe key means this fork runs fully free and checkout
+    // is disabled, with a clear answer instead of a 500.
+    if (!stripe) {
+      return new NextResponse(
+        JSON.stringify({
+          error:
+            'Payments are disabled: this fork runs fully free with no STRIPE_API_KEY set. Add one to enable checkout.'
+        }),
+        { status: 503, headers: { 'Content-Type': 'application/json' } }
+      )
+    }
+
     const user = await auth()
 
     if (!user || !user.user.id) {

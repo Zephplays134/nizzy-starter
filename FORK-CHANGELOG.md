@@ -1,0 +1,3 @@
+# Fork changelog — Zephplays134/nizzy-starter
+
+- Addon: fully free / keyless / unlimited treatment (2026-12-14). Payments and email are now optional: without STRIPE_API_KEY checkout and the webhook answer clearly instead of crashing, and without RESEND_API_KEY new accounts are verified on the spot while password-reset links print to the server console. README rewritten as the fork README with the upstream guide kept as NIZZY-README.md; .env.example now marks required vs optional keys. Whole-tree searches (exceeded, remaining, too many, 429, upgrade, plan, billing, quota, throttle, usage limit, overage) confirm the fork adds zero usage limits.
